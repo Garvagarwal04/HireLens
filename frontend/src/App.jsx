@@ -1,0 +1,4 @@
+import {Navigate,Route,Routes} from "react-router-dom";
+import Landing from "./pages/Landing";import Login from "./pages/Login";import Register from "./pages/Register";import Dashboard from "./pages/Dashboard";import Results from "./pages/Results";import History from "./pages/History";
+function Protected({children}){return localStorage.getItem("hirelens_token")?children:<Navigate to="/login" replace/>}
+export default function App(){return <Routes><Route path="/" element={<Landing/>}/><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route path="/dashboard" element={<Protected><Dashboard/></Protected>}/><Route path="/results" element={<Protected><Results/></Protected>}/><Route path="/history" element={<Protected><History/></Protected>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes>}
